@@ -1,0 +1,162 @@
+:root {
+    --paper: #fcf8ee;
+    --green: #163c34;
+    --red: #861f2d;
+    --gold: #f0c77b;
+    --ink: #21332d;
+}
+
+body {
+    max-width: 1010px;
+    margin: 28px auto;
+    padding: 0 16px;
+    background: #e7ecee;
+    color: var(--ink);
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    overflow: hidden;
+    padding: 38px 28px 25px;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 5px solid var(--gold);
+    background-color: var(--green);
+    background-image:
+        radial-gradient(circle at 79% 38%, #effbf5 1px, transparent 2px),
+        radial-gradient(circle at 90% 64%, #effbf5 1px, transparent 2px),
+        radial-gradient(circle at 72% 79%, #effbf5 1px, transparent 2px);
+    background-size: 143px 101px, 185px 169px, 283px 137px;
+    color: var(--paper);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 15px;
+    background:
+        radial-gradient(ellipse at 12px 3px, #ffd78d 0 4px, transparent 5px) 0 3px / 64px 14px repeat-x,
+        radial-gradient(ellipse at 44px 3px, #ed8078 0 4px, transparent 5px) 0 3px / 64px 14px repeat-x;
+}
+
+header img {
+    display: block;
+    width: 100%;
+    max-height: 238px;
+    height: auto;
+    object-fit: contain;
+}
+
+header p { margin: 0; }
+header p:first-child { color: var(--gold); font-weight: bold; }
+h1 {
+    margin: 9px 0 12px;
+    font: bold clamp(36px, 7vw, 72px)/0.94 Georgia, serif;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+    gap: 18px;
+    margin-top: 18px;
+    align-items: start;
+}
+
+section {
+    padding: 18px;
+    border: 1px solid #bec7c0;
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+h2 { margin: 0 0 12px; font: bold 27px/1.15 Georgia, serif; }
+h3 { margin: 0 0 10px; font: bold 23px/1.15 Georgia, serif; }
+#game-list { list-style: none; padding: 0; margin: 0; }
+#game-list li + li { margin-top: 7px; }
+
+button {
+    padding: 8px 12px;
+    border: 1px solid #b1bdb5;
+    border-radius: 5px;
+    background: #fffdf7;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+#game-list button {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+button:hover { border-color: var(--red); }
+#game-list button[aria-pressed="true"] { border-color: var(--red); background: #f4e3df; }
+small { display: block; color: #4b514c; }
+
+.game { padding: 22px; }
+.muted { color: #48534e; }
+#game-place { margin: 0 0 5px; font-size: 14px; }
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 14px 16px;
+    border: 2px solid #6b1722;
+    border-radius: 7px;
+    background: var(--red);
+    color: var(--paper);
+}
+
+.scoreboard strong {
+    display: block;
+    margin-top: 4px;
+    color: #ffe0aa;
+    font: bold clamp(40px, 7vw, 60px)/1 Georgia, serif;
+    font-variant-numeric: lining-nums;
+}
+
+#game-note { margin: 12px 0 4px; }
+a { color: #751a28; }
+.weather {
+    margin-top: 13px;
+    padding: 14px;
+    border: 1px solid #b5cdd1;
+    border-radius: 7px;
+    background: #e7f2f3;
+    color: #12363e;
+}
+
+.weather p { margin: 5px 0; }
+.weather .muted { font-size: 14px; }
+.weather p:empty { display: none; }
+
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+    gap: 8px 26px;
+}
+
+dt { font-size: 14px; }
+dd { margin: 0; font-weight: bold; }
+footer { margin: 14px 0; font-size: 14px; }
+[hidden] { display: none; }
+
+@media (max-width: 650px) {
+    body { margin-top: 16px; }
+    header, main { grid-template-columns: 1fr; }
+    header img { max-height: 195px; }
+    #game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    #game-list li + li { margin-top: 0; }
+    #game-list button { height: 100%; }
+}

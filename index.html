@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Рождество на выезде · НБА</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div>
+            <p>НБА · Матчи 25 декабря</p>
+            <h1>Рождество<br>на выезде</h1>
+            <p>Что было на паркете и сколько снега было в городе.</p>
+        </div>
+        <img src="christmas-basketball.webp" alt="Санта бросает мяч в кольцо, гномы держат щит, а олени болеют" width="800" height="534">
+    </header>
+
+    <main>
+        <section class="schedule">
+            <h2>Шесть матчей</h2>
+            <p id="games-status" role="status">Загрузка…</p>
+            <ul id="game-list"></ul>
+        </section>
+
+        <section class="game" id="game" hidden>
+            <p id="game-place" class="muted"></p>
+            <h2 id="game-city"></h2>
+
+            <div class="scoreboard">
+                <div>
+                    <span id="home-team"></span>
+                    <strong id="home-score"></strong>
+                </div>
+                <div>
+                    <span id="away-team"></span>
+                    <strong id="away-score"></strong>
+                </div>
+            </div>
+
+            <p id="game-note"></p>
+            <a id="game-source">Матч на NBA.com ↗</a>
+
+            <div class="weather">
+                <h3>Рождество за окном</h3>
+                <p id="weather-status" role="status"></p>
+                <div id="weather-result" hidden>
+                    <dl>
+                        <div><dt>Выпало за день</dt><dd id="weather-snow"></dd></div>
+                        <div><dt>Снег на земле</dt><dd id="weather-depth"></dd></div>
+                        <div><dt>Температура</dt><dd id="weather-temp"></dd></div>
+                    </dl>
+                    <p id="weather-caption"></p>
+                    <p class="muted">Метеостанция · <a id="weather-station"></a></p>
+                </div>
+                <button type="button" id="retry-weather" hidden>Повторить запрос</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://www.nba.com/news/nba-on-christmas-day-all-time-results">Рождественский архив НБА</a>
+        · <a href="https://www.ncei.noaa.gov/access/search/documentation/data-service/">NOAA NCEI Daily Summaries</a>
+    </footer>
+</body>
+</html>
